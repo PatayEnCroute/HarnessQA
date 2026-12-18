@@ -3,7 +3,7 @@
 Chaque décision structurante du QA Harness est documentée sous forme d'ADR (*Architecture Decision Record*) dans ce dossier.
 Les identifiants D1, D2… sont stables : l'ordre de traitement suit les dépendances, pas la numérotation. Le numéro d'un ADR reprend celui de sa décision (D9 → ADR-009).
 
-Origine des décisions : [Découverte 01](../discovery/01-comprehension-challenge-questions.md), §14.
+Origine des décisions : [Découverte 01](../discovery/01-comprehension-challenge-questions.md), §14, pour D1 à D16 ; [Conception technique 01](../architecture/01-cadrage-technique.md), §9, pour D17 et suivantes.
 
 ## Registre
 
@@ -25,11 +25,21 @@ Origine des décisions : [Découverte 01](../discovery/01-comprehension-challeng
 | D14 | Contrat d'intégration d'un projet consommateur | **Acceptée** | 17/12/2026 | [ADR-014](ADR-014-contrat-integration-projet.md) | D1, D3 à D7, D9, D10 |
 | D15 | Surfaces d'interaction du testeur | **Acceptée** | 17/12/2026 | [ADR-015](ADR-015-surface-interaction-testeur.md) | D1, D3, D16 |
 | D16 | Correction de vision : harness branché sur les hôtes agentiques | **Acceptée** | 17/12/2026 | [ADR-016](ADR-016-correction-hotes-agentiques.md) | D1 (corrige) |
+| D17 | Modèle de domaine et cycle d'un run | **Acceptée** | 18/12/2026 | [ADR-017](ADR-017-modele-domaine-cycle-run.md) | D4, D5, D15, D16 |
+| D18 | Formalisation et langage de vérification | À trancher | | | D17 |
+| D19 | Profil de sécurité de l'hôte | À trancher | | | D17 |
+| D20 | Code, distribution et installation | À trancher | | | n/a |
+| D21 | Stockage et traces | À trancher | | | D17 |
+| D22 | Cristallisation | À trancher | | | D18 |
+| D23 | Application témoin | À trancher | | | D19 |
+| D24 | Lanceur d'évaluations | À trancher | | | D17, D21, D23 |
+| D25 | Ordre de construction | À trancher | | | n/a |
 
 **Amendements entre ADR** (le détail figure dans l'en-tête de chaque ADR) :
 
 | ADR | Amende ou corrige |
 |---|---|
+| ADR-017 | Précise ADR-004 (écart reproduit, étape 0 des préconditions, motifs de verdict) et ADR-001 §3.2 (valeurs attendues engagées avant l'action) |
 | ADR-016 | ADR-001, 003, 004, 005, 006, 007, 008, 009, 010, 014 (correction de vision) |
 | ADR-012 | ADR-001, 007, 011, 015 (pas d'ouverture prévue) |
 | ADR-011 | ADR-002, 004, 005, 010, 014 (abonnements, budgets, motifs de verdict) |
