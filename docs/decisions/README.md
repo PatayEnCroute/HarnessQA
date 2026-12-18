@@ -26,7 +26,7 @@ Origine des décisions : [Découverte 01](../discovery/01-comprehension-challeng
 | D15 | Surfaces d'interaction du testeur | **Acceptée** | 17/12/2026 | [ADR-015](ADR-015-surface-interaction-testeur.md) | D1, D3, D16 |
 | D16 | Correction de vision : harness branché sur les hôtes agentiques | **Acceptée** | 17/12/2026 | [ADR-016](ADR-016-correction-hotes-agentiques.md) | D1 (corrige) |
 | D17 | Modèle de domaine et cycle d'un run | **Acceptée** | 18/12/2026 | [ADR-017](ADR-017-modele-domaine-cycle-run.md) | D4, D5, D15, D16 |
-| D18 | Formalisation et langage de vérification | À trancher | | | D17 |
+| D18 | Formalisation et langage de vérification | **Acceptée** | 18/12/2026 | [ADR-018](ADR-018-formalisation-langage-verification.md) | D17 |
 | D19 | Profil de sécurité de l'hôte | À trancher | | | D17 |
 | D20 | Code, distribution et installation | À trancher | | | n/a |
 | D21 | Stockage et traces | À trancher | | | D17 |
@@ -39,6 +39,7 @@ Origine des décisions : [Découverte 01](../discovery/01-comprehension-challeng
 
 | ADR | Amende ou corrige |
 |---|---|
+| ADR-018 | Précise ADR-014 §2.4 (contenu d'une formalisation ; configuration en anglais) et ADR-017 §2.6 (conformité des actions, actions web neutres) |
 | ADR-017 | Précise ADR-004 (écart reproduit, étape 0 des préconditions, motifs de verdict) et ADR-001 §3.2 (valeurs attendues engagées avant l'action) |
 | ADR-016 | ADR-001, 003, 004, 005, 006, 007, 008, 009, 010, 014 (correction de vision) |
 | ADR-012 | ADR-001, 007, 011, 015 (pas d'ouverture prévue) |

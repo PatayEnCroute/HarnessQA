@@ -9,6 +9,7 @@
 >
 > **Évolutions depuis la rédaction** (ce document reste l'analyse initiale ; les décisions font foi) :
 > - D17 tranchée ([ADR-017](../decisions/ADR-017-modele-domaine-cycle-run.md)) : un même cycle étape par étape pour l'API et le web, tenu par une machine à états dans le stockage ; **valeurs attendues engagées avant d'agir** ; rejeu d'une formalisation figée **par l'agent** (option A), contrôlé action par action, B réexaminée au bilan de l'étape 1 ; écart reproduit = **même vérification** ; préconditions en étape 0 ; **un seul run actif par environnement** ; session et modèle injectés par crochet (à éprouver au premier incrément).
+> - D18 tranchée ([ADR-018](../decisions/ADR-018-formalisation-langage-verification.md)) : fichiers YAML **en anglais** (formalisations et configuration ; l'exemple du §3.3 ci-dessous reste en français) ; une cible désigne **exactement un élément** ; cibles web **sémantiques seulement**, ni CSS ni XPath ; peu d'opérateurs (égalité, contenu, expression régulière, présence, absence, comparaison numérique ; le nombre d'éléments devient une propriété de la cible), comparaisons typées, `contains` interdit sur un nombre ; vérifications web évaluées avec attente ; données fixes et générateurs d'unicité ; actions web neutres admises sur formalisation figée.
 
 ---
 
