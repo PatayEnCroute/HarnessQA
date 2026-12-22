@@ -54,12 +54,18 @@ Ces choix découlent des précédents et des technologies que le porteur maîtri
 | **Lecture de la consommation** | Sortie JSON de `claude -p` (jetons) ; `agy usage --json` (quota restant) | ADR-011 §3.4, ADR-016 §6 |
 | **Prétraitement des sorties** | Dans le serveur MCP, avant de rendre une sortie d'outil : filtrage, réduction **signalée**, index des preuves brutes | ADR-008 §2.5 ; jamais de troncature silencieuse |
 
+> ⚠ **Amendé par [ADR-020](ADR-020-code-distribution-installation.md) §2.1, §2.2, §2.3** : le code distribué forme **un seul paquet**, rangé en dossiers dont les dépendances sont vérifiées en CI. Chaque étiquette produit, par la CI, une **archive npm jointe à la version GitHub**. Le projet l'installe par son adresse dans le dossier de son harness, sans compilation sur le poste.
+
 ### 2.3 Packs d'hôte
 
 | Hôte | Contenu du pack |
 |---|---|
 | **Claude Code** (complet, au pilote) | Un **plugin Claude Code** qui regroupe la déclaration du serveur MCP, les skills et sous-agents QA, et des crochets d'interception configurés pour **bloquer en cas de panne**. S'y ajoutent des règles de permission restrictives livrées dans le dépôt (outils natifs, accès aux traces, à la vue de revue, aux fichiers de configuration de l'hôte). Les skills sont fournis **par le plugin et non par le serveur MCP**, car les skills issus d'un serveur MCP ne fonctionnent pas en mode non interactif |
 | **Antigravity** (minimal, pour les bilans) | Un **plugin Antigravity** : déclaration du serveur MCP (`.agents/mcp_config.json`), skills (`.agents/skills/`), crochets (`.agents/hooks.json`) et règles. Le catalogue est **sobre** pour tenir dans le budget de 20 000 jetons. Les règles de permission sont **fournies au porteur, qui les applique lui-même**, faute de fichier de permissions dans le dépôt (ADR-016 §6) |
+
+> ⚠ **Amendé par [ADR-019](ADR-019-profil-securite-hote.md) §2.6, §2.7** : un plugin ne peut pas livrer de règles de permission. Elles sont **générées par `qa-harness init` dans les réglages locaux d'un répertoire QA dédié**, et non livrées dans le dépôt. Les crochets se limitent au démarrage de session et à l'injection de session ; aucun ne filtre les outils natifs.
+
+> ⚠ **Amendé par [ADR-020](ADR-020-code-distribution-installation.md) §2.4** : **pas de plugin**. `qa-harness init` génère dans le répertoire QA les fichiers de l'hôte (`.mcp.json`, skills, sous-agents, réglages locaux et crochets) à partir de la version installée. Même principe pour Antigravity, avec ses fichiers d'espace de travail.
 
 Les skills suivent le même format `SKILL.md` sur les deux hôtes : ils sont écrits **une seule fois**, et chaque pack d'hôte n'ajoute que ce qui est propre à son hôte.
 
@@ -98,6 +104,8 @@ D13 était la dernière décision ouverte. La suite consiste à construire, en c
 6. le pack Bruno ;
 7. la vue de revue ;
 8. le pack d'hôte Antigravity, minimal, avant le bilan.
+
+> ⚠ **Amendé par [ADR-025](ADR-025-ordre-construction.md) §2.2, §2.3** : l'ordre par couches est confirmé, avec des **sondes** sur l'hôte et le stockage avant tout code, un **premier écran de la vue dès la couche 1**, et la **vue complète avant Bruno**, car la cristallisation part d'une formalisation validée dans la vue. Le projet réel est branché avant la cristallisation.
 
 Les points ouverts d'ADR-003 et les vérifications d'hôtes ont été levés le 17/12/2026 (ADR-003 §6, ADR-016 §6). Restent au porteur, au démarrage de chaque étape : le choix des 5 cas et de l'anomalie piège. Le lancement d'Antigravity depuis un sous-processus est à tester au premier bilan (ADR-016 §6.2).
 

@@ -47,6 +47,8 @@ projet/
    └─ evaluation/        suite d'évaluation du projet
 ```
 
+> ⚠ **Précisé par [ADR-020](ADR-020-code-distribution-installation.md) §2.3, §2.5** : le dossier s'appelle `qa-harness/` et ses noms sont en anglais (`config.yaml`, `conventions.md`, `knowledge/`, `formalizations/`, `tools/`, `evaluation/`). Il porte aussi le `package.json` et le fichier de verrouillage qui épinglent la version du harness ; `node_modules` n'est pas versionné. La version du harness n'est donc pas répétée dans la configuration.
+
 **Hors du dépôt** : les traces et les preuves. Elles vont dans le stockage du harness, à l'emplacement configuré par le projet, avec la conservation définie par ADR-009 §3.3. L'emplacement choisi doit rester **hors de la zone accessible à l'agent** ; le harness le vérifie au démarrage (ADR-016 §3.3).
 
 **Jamais dans le dépôt** : les secrets. La configuration ne contient que des **références** à des secrets, que le harness résout au niveau des outils (G1).

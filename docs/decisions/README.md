@@ -27,18 +27,25 @@ Origine des décisions : [Découverte 01](../discovery/01-comprehension-challeng
 | D16 | Correction de vision : harness branché sur les hôtes agentiques | **Acceptée** | 17/12/2026 | [ADR-016](ADR-016-correction-hotes-agentiques.md) | D1 (corrige) |
 | D17 | Modèle de domaine et cycle d'un run | **Acceptée** | 18/12/2026 | [ADR-017](ADR-017-modele-domaine-cycle-run.md) | D4, D5, D15, D16 |
 | D18 | Formalisation et langage de vérification | **Acceptée** | 18/12/2026 | [ADR-018](ADR-018-formalisation-langage-verification.md) | D17 |
-| D19 | Profil de sécurité de l'hôte | À trancher | | | D17 |
-| D20 | Code, distribution et installation | À trancher | | | n/a |
-| D21 | Stockage et traces | À trancher | | | D17 |
-| D22 | Cristallisation | À trancher | | | D18 |
-| D23 | Application témoin | À trancher | | | D19 |
-| D24 | Lanceur d'évaluations | À trancher | | | D17, D21, D23 |
-| D25 | Ordre de construction | À trancher | | | n/a |
+| D19 | Profil de sécurité de l'hôte | **Acceptée** | 21/12/2026 | [ADR-019](ADR-019-profil-securite-hote.md) | D17 |
+| D20 | Code, distribution et installation | **Acceptée** | 21/12/2026 | [ADR-020](ADR-020-code-distribution-installation.md) | D19 |
+| D21 | Stockage et traces | **Acceptée** | 21/12/2026 | [ADR-021](ADR-021-stockage-traces.md) | D17 |
+| D22 | Cristallisation | **Acceptée** | 21/12/2026 | [ADR-022](ADR-022-cristallisation.md) | D18 |
+| D23 | Application témoin | **Acceptée** | 21/12/2026 | [ADR-023](ADR-023-application-temoin.md) | D19 |
+| D24 | Lanceur d'évaluations | **Acceptée** | 21/12/2026 | [ADR-024](ADR-024-lanceur-evaluations.md) | D17, D21, D23 |
+| D25 | Ordre de construction | **Acceptée** | 22/12/2026 | [ADR-025](ADR-025-ordre-construction.md) | D17 à D24 |
 
 **Amendements entre ADR** (le détail figure dans l'en-tête de chaque ADR) :
 
 | ADR | Amende ou corrige |
 |---|---|
+| ADR-025 | Amende ADR-013 §3.4 (sondes préalables, premier écran de la vue en couche 1, vue complète avant Bruno) ; précise ADR-010 §2.3 et §2.4 (avant le bilan de l'étape 1, versions évaluées sur Claude Code seul ; piège d'ancrage à l'étape web), ADR-020 §5, ADR-023 §2.4 et ADR-024 §5 (répartition entre les couches) |
+| ADR-024 | Précise ADR-017 §6, point 3 (la constance rejoue la formalisation validée) et ADR-020 §2.4 (outils du harness pré-autorisés dans les réglages générés) |
+| ADR-023 | Précise ADR-010 §2.1 (domaine, activation et catalogue initial des défauts) et §2.2 (cas d'injection par le shell) |
+| ADR-021 | Précise ADR-014 §2.2 (section Traces : emplacement par défaut) |
+| ADR-022 | Précise ADR-003 §3.4 (un mutant par vérification), ADR-006 §2.3 (référence au cas dans Bruno) et ADR-018 §2.6 (valeurs JSON comparées strictement, normalisation des espaces réservée au texte des pages) |
+| ADR-020 | Amende ADR-013 §2.2 (un paquet ; archive de version construite par la CI) et §2.3 (pas de plugin : fichiers d'hôte générés), ainsi qu'ADR-019 §2.6 et §2.7 ; précise ADR-014 §2.1 et §2.2 (dossier `qa-harness/`, noms en anglais, version portée par le `package.json`) |
+| ADR-019 | Amende ADR-007 §2.3 (scripts jetables désactivés au pilote) et ADR-013 §2.3 (règles de permission générées dans le répertoire QA) ; précise ADR-009 §2.7 (portée de G1 face au shell de l'hôte), ADR-014 §2.2 et ADR-015 §2.9 |
 | ADR-018 | Précise ADR-014 §2.4 (contenu d'une formalisation ; configuration en anglais) et ADR-017 §2.6 (conformité des actions, actions web neutres) |
 | ADR-017 | Précise ADR-004 (écart reproduit, étape 0 des préconditions, motifs de verdict) et ADR-001 §3.2 (valeurs attendues engagées avant l'action) |
 | ADR-016 | ADR-001, 003, 004, 005, 006, 007, 008, 009, 010, 014 (correction de vision) |

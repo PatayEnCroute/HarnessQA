@@ -77,6 +77,8 @@ Un **skill** déclare de son côté : ses instructions, son **périmètre de dé
 
 > ⚠ *ADR-016 : les scripts jetables s'exécutent avec les outils de l'hôte, dans **son** bac à sable. Les règles ci-dessous sont exigées de la configuration livrée par le pack d'hôte et tenues **autant que l'hôte le permet** (matrice ADR-016 §6.1). Script et sortie sont capturés par les crochets du pack d'hôte.*
 
+> ⚠ **Amendé par [ADR-019](ADR-019-profil-securite-hote.md) §2.5** : les scripts jetables sont **désactivés au pilote**, faute de bac à sable sous Windows natif. Aucun skill n'y recourt, aucun outil du harness n'en exécute. Réexamen au bilan de l'étape 1.
+
 Le bac à sable est borné à **l'analyse** :
 
 - **Aucun accès réseau.** Un script qui doit joindre l'application testée doit devenir un outil proposé.

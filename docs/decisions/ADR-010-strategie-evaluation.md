@@ -95,6 +95,8 @@ Un **hôte agentique principal**, **Claude Code**, est utilisé en continu. La s
 - à chaque **bilan d'étape** du pilote ;
 - **avant chaque version**.
 
+> ⚠ **Précisé par [ADR-025](ADR-025-ordre-construction.md) §2.5** : avant le bilan de l'étape 1, le pack Antigravity n'existe pas encore. La suite complète d'une version ne passe alors que sur Claude Code.
+
 Un écart important entre les deux hôtes signale une dépendance cachée à corriger. Les versions de l'hôte et du modèle sont consignées à chaque passage.
 
 ### 2.5 Seuils et garde-fous

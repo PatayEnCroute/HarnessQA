@@ -95,6 +95,8 @@ Ces garanties complètent le noyau dur d'ADR-005. Aucune configuration de projet
 | **G4** | **Le contenu observé est marqué comme non fiable** dans le contexte : c'est une donnée, jamais une instruction |
 | **G5** | **Un compte dédié à l'agent par environnement**, à privilèges minimaux, distinct des comptes humains |
 
+> ⚠ **Précisé par [ADR-019](ADR-019-profil-securite-hote.md) §2.1, §2.4, §3.1** : le shell de l'hôte reste ouvert, par confiance dans l'hôte. G1 est tenu par le harness sur ses sorties, ses preuves et ses traces (expurgation par valeur des secrets déclarés). La lecture des variables d'environnement par le shell relève de l'hôte. Ce risque résiduel est accepté et borné par G5.
+
 ---
 
 ## 3. Conséquences

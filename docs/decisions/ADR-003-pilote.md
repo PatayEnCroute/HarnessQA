@@ -161,6 +161,8 @@ En recette partagée, on ne peut pas injecter de défaut dans l'application. La 
 
 Cette mutation démontre que les assertions vérifient réellement quelque chose : elle détecte les tests tautologiques. Elle ne prouve pas que le test détecterait tout défaut réel. Les cas pièges et, plus tard, une application témoin (D10) compléteront.
 
+> ⚠ **Précisé par [ADR-022](ADR-022-cristallisation.md) §2.7** : **un mutant par assertion** issue d'une vérification déterministe, qui doit échouer sur l'assertion mutée. Supprimer une vérification ne ferait pas échouer le test : sa présence est vérifiée par le contrôle statique.
+
 ### 3.5 Les cas pièges rendent la validation objective
 
 Pour un porteur seul, les cas pièges sont la seule vérité qui ne dépend pas de son jugement. Le cas couvrant une anomalie ouverte est le plus précieux : un « réussi » sur ce cas est un faux vert avéré.

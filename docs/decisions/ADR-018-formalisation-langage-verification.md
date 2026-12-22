@@ -193,6 +193,8 @@ Le type de la comparaison suit le **type YAML de la valeur attendue** :
 | Nombre | Égalité exacte, sans tolérance. Sur une page web, le texte est lu comme un nombre selon la **langue déclarée par le projet** (« 1 234,50 € » vaut 1234.5). Un texte qui ne contient pas exactement un nombre rend la vérification **non vérifiable (valeur imprécise)** : la cible doit être plus précise |
 | Booléen | Propriétés `visible`, `checked`, `enabled` |
 
+> ⚠ **Précisé par [ADR-022](ADR-022-cristallisation.md) §2.3** : une valeur JSON d'API se compare **strictement**, comme dans Bruno. La normalisation des espaces vaut pour le texte lu sur une page web, et porte exactement sur la classe `\s` des expressions régulières JavaScript.
+
 ### 2.7 Évaluation des vérifications web : avec attente
 
 Une page évolue après une action. Comme le fait Playwright, le harness évalue une vérification web **en la réessayant jusqu'à ce qu'elle soit conforme ou qu'un délai expire** (5 secondes par défaut, réglable par le projet). La preuve est l'état de la page au moment où l'évaluation conclut. Les vérifications d'API, elles, portent sur une réponse figée.
